@@ -1,0 +1,208 @@
+/* Global Styles for Healthcare Frontend */
+
+/* Global Styles for Healthcare Frontend */
+
+// Custom theme colors
+$primary-color: #1976d2;
+$secondary-color: #dc004e;
+$accent-color: #ff9800;
+$background-color: #f5f5f5;
+$card-background: #ffffff;
+
+// Global variables
+:root {
+  --primary: #{$primary-color};
+  --secondary: #{$secondary-color};
+  --accent: #{$accent-color};
+  --background: #{$background-color};
+  --card-bg: #{$card-background};
+  --text-primary: #212121;
+  --text-secondary: #757575;
+  --success: #4caf50;
+  --warning: #ff9800;
+  --error: #f44336;
+}
+
+// Reset and base styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(135deg, var(--background) 0%, #e3f2fd 100%);
+  min-height: 100vh;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+// Custom animations
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+// Utility classes
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.5s ease-out;
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+.bounce {
+  animation: bounce 1s;
+}
+
+// Enhanced Material overrides
+.mat-mdc-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  background: var(--card-bg);
+
+  &:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+  }
+}
+
+.mat-mdc-button {
+  border-radius: 8px;
+  font-weight: 500;
+  text-transform: none;
+  transition: all 0.3s ease;
+
+  &.mat-primary {
+    background: linear-gradient(45deg, var(--primary), #42a5f5);
+    box-shadow: 0 2px 8px rgba(25, 118, 210, 0.3);
+  }
+
+  &.mat-accent {
+    background: linear-gradient(45deg, var(--accent), #ffb74d);
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3);
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.mat-mdc-form-field {
+  .mat-mdc-text-field-wrapper {
+    border-radius: 8px;
+  }
+
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: var(--primary);
+    border-width: 2px;
+  }
+}
+
+// Custom scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: darken(#1976d2, 10%);
+}
+
+// Responsive design helpers
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+
+  .mat-mdc-card {
+    margin: 8px;
+  }
+}
+
+// Loading spinner
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: var(--primary);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// Success/Warning/Error states
+.success-message {
+  background: linear-gradient(45deg, var(--success), #81c784);
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 8px 0;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.warning-message {
+  background: linear-gradient(45deg, var(--warning), #ffb74d);
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 8px 0;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.error-message {
+  background: linear-gradient(45deg, var(--error), #ef5350);
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 8px 0;
+  animation: fadeIn 0.5s ease-out;
+}

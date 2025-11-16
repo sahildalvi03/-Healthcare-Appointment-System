@@ -1,0 +1,223 @@
+<div class="appointment-scheduler-wrapper">
+  <!-- Header -->
+  <header class="page-header">
+    <div class="header-content">
+      <div class="header-left">
+        <mat-icon class="header-icon pulse">calendar_today</mat-icon>
+        <div class="header-text">
+          <h1 class="header-title">Appointment Scheduler</h1>
+          <p class="header-subtitle">Book and manage patient appointments</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button mat-raised-button color="primary" class="view-appointments-btn">
+          <mat-icon>list</mat-icon>
+          View All Appointments
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="scheduler-container">
+    <!-- Main Scheduling Form -->
+    <div class="main-content">
+      <mat-card class="appointment-card slide-in-up">
+        <mat-card-header class="card-header">
+          <div class="card-title-section">
+            <mat-icon class="card-icon">event_available</mat-icon>
+            <div>
+              <mat-card-title class="card-title">Schedule New Appointment</mat-card-title>
+              <mat-card-subtitle class="card-subtitle">Fill in the details below to book an appointment</mat-card-subtitle>
+            </div>
+          </div>
+        </mat-card-header>
+
+        <mat-card-content class="card-content">
+          <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()" class="appointment-form">
+            <div class="form-grid">
+              <!-- Patient Information -->
+              <div class="form-section">
+                <h3 class="section-title">
+                  <mat-icon>person</mat-icon>
+                  Patient Information
+                </h3>
+                <div class="form-row">
+                  <mat-form-field appearance="outline" class="form-field">
+                    <mat-label>Patient Name</mat-label>
+                    <input matInput formControlName="patientName" placeholder="Enter patient's full name">
+                    <mat-icon matSuffix>person</mat-icon>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <!-- Doctor Selection -->
+              <div class="form-section">
+                <h3 class="section-title">
+                  <mat-icon>local_hospital</mat-icon>
+                  Healthcare Provider
+                </h3>
+                <div class="form-row">
+                  <mat-form-field appearance="outline" class="form-field">
+                    <mat-label>Select Doctor</mat-label>
+                    <mat-select formControlName="doctor">
+                      <mat-option *ngFor="let doctor of doctors" [value]="doctor">
+                        <div class="doctor-option">
+                          <mat-icon>account_circle</mat-icon>
+                          <span>{{ doctor }}</span>
+                        </div>
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <!-- Date & Time -->
+              <div class="form-section">
+                <h3 class="section-title">
+                  <mat-icon>schedule</mat-icon>
+                  Date & Time
+                </h3>
+                <div class="form-row date-time-row">
+                  <mat-form-field appearance="outline" class="form-field">
+                    <mat-label>Appointment Date</mat-label>
+                    <input matInput [matDatepicker]="picker" formControlName="date">
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="form-field">
+                    <mat-label>Time</mat-label>
+                    <input matInput type="time" formControlName="time">
+                    <mat-icon matSuffix>access_time</mat-icon>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <!-- Appointment Details -->
+              <div class="form-section">
+                <h3 class="section-title">
+                  <mat-icon>description</mat-icon>
+                  Appointment Details
+                </h3>
+                <div class="form-row">
+                  <mat-form-field appearance="outline" class="form-field full-width">
+                    <mat-label>Reason for Visit</mat-label>
+                    <textarea matInput formControlName="reason" rows="4" placeholder="Describe the purpose of the appointment"></textarea>
+                    <mat-icon matSuffix>notes</mat-icon>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+              <button mat-stroked-button type="button" class="cancel-btn">
+                <mat-icon>close</mat-icon>
+                Cancel
+              </button>
+              <button mat-raised-button color="primary" type="submit" [disabled]="!appointmentForm.valid" class="submit-btn">
+                <mat-icon>event_available</mat-icon>
+                Book Appointment
+              </button>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Sidebar with Quick Info -->
+    <aside class="sidebar">
+      <!-- Today's Appointments -->
+      <mat-card class="sidebar-card slide-in-right">
+        <mat-card-header>
+          <mat-card-title class="sidebar-title">
+            <mat-icon>today</mat-icon>
+            Today's Appointments
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="appointments-list">
+            <div class="appointment-item" *ngFor="let appointment of todaysAppointments">
+              <div class="appointment-time">
+                <span class="time">{{ appointment.time }}</span>
+              </div>
+              <div class="appointment-info">
+                <h4 class="patient-name">{{ appointment.patientName }}</h4>
+                <p class="appointment-type">{{ appointment.type }}</p>
+              </div>
+            </div>
+            <div class="no-appointments" *ngIf="todaysAppointments.length === 0">
+              <mat-icon>event_busy</mat-icon>
+              <p>No appointments scheduled for today</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Quick Stats -->
+      <mat-card class="sidebar-card slide-in-right">
+        <mat-card-header>
+          <mat-card-title class="sidebar-title">
+            <mat-icon>analytics</mat-icon>
+            Quick Stats
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="stats-list">
+            <div class="stat-item">
+              <div class="stat-icon-wrapper">
+                <mat-icon class="stat-icon">calendar_view_day</mat-icon>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number">{{ todaysAppointments.length }}</span>
+                <span class="stat-label">Today</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon-wrapper">
+                <mat-icon class="stat-icon">pending</mat-icon>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number">{{ pendingAppointments }}</span>
+                <span class="stat-label">Pending</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon-wrapper">
+                <mat-icon class="stat-icon">check_circle</mat-icon>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number">{{ completedAppointments }}</span>
+                <span class="stat-label">Completed</span>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Upcoming Appointments -->
+      <mat-card class="sidebar-card slide-in-right">
+        <mat-card-header>
+          <mat-card-title class="sidebar-title">
+            <mat-icon>event_note</mat-icon>
+            Upcoming This Week
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="upcoming-list">
+            <div class="upcoming-item" *ngFor="let appointment of upcomingAppointments">
+              <div class="appointment-date">
+                <span class="day">{{ appointment.day }}</span>
+                <span class="date">{{ appointment.date }}</span>
+              </div>
+              <div class="appointment-info">
+                <h4 class="patient-name">{{ appointment.patientName }}</h4>
+                <p class="appointment-time">{{ appointment.time }}</p>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </aside>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+<div class="login-container fade-in">
+  <div class="login-header">
+    <mat-icon class="logo-icon pulse">local_hospital</mat-icon>
+    <h1 class="app-title">Healthcare Portal</h1>
+    <p class="app-subtitle">Your health, our priority</p>
+  </div>
+
+  <mat-card class="login-card slide-in-right">
+    <mat-card-header>
+      <mat-card-title class="card-title">
+        <mat-icon>login</mat-icon>
+        Welcome Back
+      </mat-card-title>
+      <mat-card-subtitle>Please sign in to continue</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email Address</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="user@example.com">
+          <mat-icon matPrefix>email</mat-icon>
+          <mat-error *ngIf="loginForm.get('email')!.invalid && loginForm.get('email')!.touched">
+            Please enter a valid email address
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" formControlName="password" placeholder="Enter your password">
+          <mat-icon matPrefix>lock</mat-icon>
+          <mat-error *ngIf="loginForm.get('password')!.invalid && loginForm.get('password')!.touched">
+            Password must be at least 6 characters
+          </mat-error>
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid" class="login-button">
+            <mat-icon>login</mat-icon>
+            Sign In
+          </button>
+        </div>
+
+        <div class="additional-links">
+          <a routerLink="/forgot-password" class="forgot-password">Forgot Password?</a>
+          <span class="divider">•</span>
+          <a routerLink="/signup" class="sign-up">New User? Sign Up</a>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="login-footer">
+    <p>Secure healthcare management system</p>
+    <div class="footer-icons">
+      <mat-icon class="security-icon">security</mat-icon>
+      <mat-icon class="privacy-icon">privacy_tip</mat-icon>
+      <mat-icon class="support-icon">support</mat-icon>
+    </div>
+  </div>
+</div>

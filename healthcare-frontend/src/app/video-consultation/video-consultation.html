@@ -1,0 +1,232 @@
+<div class="video-consultation-wrapper">
+  <!-- Header -->
+  <header class="page-header">
+    <div class="header-content">
+      <div class="header-left">
+        <mat-icon class="header-icon pulse">videocam</mat-icon>
+        <div class="header-text">
+          <h1 class="header-title">Video Consultation</h1>
+          <p class="header-subtitle">Connect with patients remotely</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="call-status" [ngClass]="{'active': isCallActive, 'connecting': isConnecting}">
+          <mat-icon>{{ isCallActive ? 'call' : isConnecting ? 'sync' : 'call_end' }}</mat-icon>
+          <span>{{ isCallActive ? 'Call Active' : isConnecting ? 'Connecting...' : 'Call Ended' }}</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="consultation-container">
+    <!-- Main Video Area -->
+    <div class="main-video-section">
+      <mat-card class="video-card slide-in-up">
+        <mat-card-header class="card-header">
+          <div class="card-title-section">
+            <mat-icon class="card-icon">video_call</mat-icon>
+            <div>
+              <mat-card-title class="card-title">Live Consultation</mat-card-title>
+              <mat-card-subtitle class="card-subtitle">Patient: {{ currentPatient.name || 'No patient selected' }}</mat-card-subtitle>
+            </div>
+          </div>
+          <div class="call-timer" *ngIf="isCallActive">
+            <mat-icon>schedule</mat-icon>
+            <span>{{ callDuration }}</span>
+          </div>
+        </mat-card-header>
+
+        <mat-card-content class="card-content">
+          <div class="video-container">
+            <!-- Remote Video (Patient) -->
+            <div class="remote-video-wrapper">
+              <div class="video-feed remote-feed" [ngClass]="{'active': isCallActive}">
+                <video #remoteVideo autoplay playsinline class="remote-video"></video>
+                <div class="video-placeholder" *ngIf="!isCallActive">
+                  <mat-icon class="placeholder-icon">person</mat-icon>
+                  <p>Patient Video Feed</p>
+                  <small>Waiting for connection...</small>
+                </div>
+                <div class="video-overlay" *ngIf="isCallActive">
+                  <div class="patient-info">
+                    <span class="patient-name">{{ currentPatient.name || 'Patient' }}</span>
+                    <div class="connection-quality">
+                      <mat-icon [ngClass]="connectionQuality">wifi</mat-icon>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Local Video (Doctor) -->
+            <div class="local-video-wrapper">
+              <div class="video-feed local-feed" [ngClass]="{'active': isCallActive}">
+                <video #localVideo autoplay playsinline muted class="local-video"></video>
+                <div class="video-placeholder" *ngIf="!isCallActive">
+                  <mat-icon class="placeholder-icon">account_circle</mat-icon>
+                  <p>Your Camera</p>
+                  <small>Click start to begin</small>
+                </div>
+                <div class="video-controls" *ngIf="isCallActive">
+                  <button mat-icon-button class="control-btn" (click)="toggleMute()" [ngClass]="{'active': isMuted}">
+                    <mat-icon>{{ isMuted ? 'mic_off' : 'mic' }}</mat-icon>
+                  </button>
+                  <button mat-icon-button class="control-btn" (click)="toggleVideo()" [ngClass]="{'active': !isVideoEnabled}">
+                    <mat-icon>{{ isVideoEnabled ? 'videocam' : 'videocam_off' }}</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Call Controls -->
+          <div class="call-controls-section">
+            <div class="main-controls">
+              <button
+                mat-fab
+                color="primary"
+                class="control-btn start-call"
+                (click)="startCall()"
+                [disabled]="isConnecting || isCallActive"
+                *ngIf="!isCallActive">
+                <mat-icon>call</mat-icon>
+              </button>
+
+              <button
+                mat-fab
+                color="warn"
+                class="control-btn end-call"
+                (click)="endCall()"
+                *ngIf="isCallActive || isConnecting">
+                <mat-icon>call_end</mat-icon>
+              </button>
+            </div>
+
+            <div class="secondary-controls" *ngIf="isCallActive">
+              <button mat-icon-button class="control-btn" (click)="toggleMute()" [ngClass]="{'active': isMuted}">
+                <mat-icon>{{ isMuted ? 'mic_off' : 'mic' }}</mat-icon>
+              </button>
+              <button mat-icon-button class="control-btn" (click)="toggleVideo()" [ngClass]="{'active': !isVideoEnabled}">
+                <mat-icon>{{ isVideoEnabled ? 'videocam' : 'videocam_off' }}</mat-icon>
+              </button>
+              <button mat-icon-button class="control-btn" (click)="toggleScreenShare()" [ngClass]="{'active': isScreenSharing}">
+                <mat-icon>screen_share</mat-icon>
+              </button>
+              <button mat-icon-button class="control-btn" (click)="toggleFullscreen()">
+                <mat-icon>fullscreen</mat-icon>
+              </button>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <!-- Patient Info -->
+      <mat-card class="sidebar-card slide-in-right">
+        <mat-card-header>
+          <mat-card-title class="sidebar-title">
+            <mat-icon>person</mat-icon>
+            Patient Information
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="patient-details" *ngIf="currentPatient">
+            <div class="patient-avatar">
+              <mat-icon>account_circle</mat-icon>
+            </div>
+            <div class="patient-info">
+              <h4 class="patient-name">{{ currentPatient.name }}</h4>
+              <p class="patient-id">ID: {{ currentPatient.id }}</p>
+              <p class="patient-condition">{{ currentPatient.condition }}</p>
+            </div>
+          </div>
+          <div class="no-patient" *ngIf="!currentPatient">
+            <mat-icon>person_off</mat-icon>
+            <p>No patient selected</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Call History -->
+      <mat-card class="sidebar-card slide-in-right">
+        <mat-card-header>
+          <mat-card-title class="sidebar-title">
+            <mat-icon>history</mat-icon>
+            Recent Calls
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="call-history">
+            <div class="call-item" *ngFor="let call of recentCalls">
+              <div class="call-info">
+                <h5 class="patient-name">{{ call.patientName }}</h5>
+                <p class="call-date">{{ call.date }}</p>
+              </div>
+              <div class="call-duration">
+                <span>{{ call.duration }}</span>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Quick Actions -->
+      <mat-card class="sidebar-card slide-in-right">
+        <mat-card-header>
+          <mat-card-title class="sidebar-title">
+            <mat-icon>bolt</mat-icon>
+            Quick Actions
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="quick-actions">
+            <button mat-stroked-button class="action-btn" (click)="shareScreen()">
+              <mat-icon>screen_share</mat-icon>
+              Share Screen
+            </button>
+            <button mat-stroked-button class="action-btn" (click)="takeNotes()">
+              <mat-icon>note_add</mat-icon>
+              Take Notes
+            </button>
+            <button mat-stroked-button class="action-btn" (click)="recordCall()">
+              <mat-icon>videocam</mat-icon>
+              Record Session
+            </button>
+            <button mat-stroked-button class="action-btn" (click)="sendPrescription()">
+              <mat-icon>local_pharmacy</mat-icon>
+              Send Prescription
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Call Settings -->
+      <mat-card class="sidebar-card slide-in-right">
+        <mat-card-header>
+          <mat-card-title class="sidebar-title">
+            <mat-icon>settings</mat-icon>
+            Call Settings
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="call-settings">
+            <div class="setting-item">
+              <span class="setting-label">Microphone</span>
+              <mat-slide-toggle [(ngModel)]="isMuted" (change)="toggleMute()"></mat-slide-toggle>
+            </div>
+            <div class="setting-item">
+              <span class="setting-label">Camera</span>
+              <mat-slide-toggle [(ngModel)]="isVideoEnabled" (change)="toggleVideo()"></mat-slide-toggle>
+            </div>
+            <div class="setting-item">
+              <span class="setting-label">HD Quality</span>
+              <mat-slide-toggle [(ngModel)]="isHDQuality"></mat-slide-toggle>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </aside>
+  </div>
+</div>

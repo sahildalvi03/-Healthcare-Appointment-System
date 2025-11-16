@@ -1,0 +1,276 @@
+<div class="dashboard-wrapper">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="header-left">
+        <mat-icon class="header-icon pulse">local_hospital</mat-icon>
+        <div class="header-text">
+          <h1 class="header-title">Healthcare Dashboard</h1>
+          <p class="header-subtitle">Welcome back, Doctor</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="user-profile">
+          <mat-icon class="user-avatar">account_circle</mat-icon>
+          <span class="user-name">Dr. Smith</span>
+        </div>
+        <button mat-icon-button class="notification-btn" [matBadge]="3" matBadgeColor="warn">
+          <mat-icon>notifications</mat-icon>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <mat-sidenav-container class="dashboard-container">
+    <!-- Sidebar -->
+    <mat-sidenav mode="side" opened class="sidenav">
+      <div class="sidebar-header">
+        <mat-icon class="sidebar-logo glow">local_hospital</mat-icon>
+        <h3 class="sidebar-title">MediCare</h3>
+      </div>
+
+      <mat-nav-list class="nav-list">
+        <mat-list-item
+          (click)="navigateTo('/dashboard')"
+          class="nav-item active"
+          routerLinkActive="active">
+          <mat-icon matListIcon class="nav-icon">dashboard</mat-icon>
+          <span matLine class="nav-text">Dashboard</span>
+          <mat-icon class="nav-arrow">chevron_right</mat-icon>
+        </mat-list-item>
+
+        <mat-list-item
+          (click)="navigateTo('/appointments')"
+          class="nav-item"
+          routerLinkActive="active">
+          <mat-icon matListIcon class="nav-icon">calendar_today</mat-icon>
+          <span matLine class="nav-text">Appointments</span>
+          <mat-icon class="nav-arrow">chevron_right</mat-icon>
+        </mat-list-item>
+
+        <mat-list-item
+          (click)="navigateTo('/video')"
+          class="nav-item"
+          routerLinkActive="active">
+          <mat-icon matListIcon class="nav-icon">videocam</mat-icon>
+          <span matLine class="nav-text">Video Consultation</span>
+          <mat-icon class="nav-arrow">chevron_right</mat-icon>
+        </mat-list-item>
+
+        <mat-list-item
+          (click)="navigateTo('/records')"
+          class="nav-item"
+          routerLinkActive="active">
+          <mat-icon matListIcon class="nav-icon">folder</mat-icon>
+          <span matLine class="nav-text">Patient Records</span>
+          <mat-icon class="nav-arrow">chevron_right</mat-icon>
+        </mat-list-item>
+
+        <mat-list-item
+          (click)="navigateTo('/notifications')"
+          class="nav-item"
+          routerLinkActive="active">
+          <mat-icon matListIcon class="nav-icon">notifications</mat-icon>
+          <span matLine class="nav-text">Notifications</span>
+          <mat-icon class="nav-arrow">chevron_right</mat-icon>
+        </mat-list-item>
+      </mat-nav-list>
+
+      <div class="sidebar-footer">
+        <mat-list-item (click)="logout()" class="nav-item logout-item">
+          <mat-icon matListIcon class="nav-icon">logout</mat-icon>
+          <span matLine class="nav-text">Logout</span>
+        </mat-list-item>
+      </div>
+    </mat-sidenav>
+
+    <!-- Main Content -->
+    <mat-sidenav-content class="content">
+      <div class="content-wrapper">
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <mat-card class="stat-card slide-in-left" [style.animation-delay.ms]="0">
+            <mat-card-content class="stat-content">
+              <div class="stat-icon-wrapper">
+                <mat-icon class="stat-icon patients">people</mat-icon>
+              </div>
+              <div class="stat-info">
+                <h3 class="stat-number">1,247</h3>
+                <p class="stat-label">Total Patients</p>
+                <span class="stat-change positive">+12%</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="stat-card slide-in-left" [style.animation-delay.ms]="100">
+            <mat-card-content class="stat-content">
+              <div class="stat-icon-wrapper">
+                <mat-icon class="stat-icon appointments">calendar_today</mat-icon>
+              </div>
+              <div class="stat-info">
+                <h3 class="stat-number">89</h3>
+                <p class="stat-label">Today's Appointments</p>
+                <span class="stat-change positive">+5%</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="stat-card slide-in-left" [style.animation-delay.ms]="200">
+            <mat-card-content class="stat-content">
+              <div class="stat-icon-wrapper">
+                <mat-icon class="stat-icon consultations">videocam</mat-icon>
+              </div>
+              <div class="stat-info">
+                <h3 class="stat-number">34</h3>
+                <p class="stat-label">Video Consultations</p>
+                <span class="stat-change positive">+18%</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="stat-card slide-in-left" [style.animation-delay.ms]="300">
+            <mat-card-content class="stat-content">
+              <div class="stat-icon-wrapper">
+                <mat-icon class="stat-icon revenue">attach_money</mat-icon>
+              </div>
+              <div class="stat-info">
+                <h3 class="stat-number">$12.5K</h3>
+                <p class="stat-label">Monthly Revenue</p>
+                <span class="stat-change positive">+8%</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Main Dashboard Content -->
+        <div class="dashboard-main">
+          <!-- Welcome Section -->
+          <mat-card class="welcome-card slide-in-up">
+            <mat-card-content class="welcome-content">
+              <div class="welcome-text">
+                <h2 class="welcome-title">
+                  <mat-icon class="welcome-icon">waving_hand</mat-icon>
+                  Good morning, Dr. Smith!
+                </h2>
+                <p class="welcome-subtitle">Here's what's happening with your practice today</p>
+              </div>
+              <div class="welcome-actions">
+                <button mat-raised-button color="primary" class="action-btn">
+                  <mat-icon>calendar_today</mat-icon>
+                  Schedule Appointment
+                </button>
+                <button mat-stroked-button class="action-btn secondary">
+                  <mat-icon>videocam</mat-icon>
+                  Start Consultation
+                </button>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Quick Actions & Recent Activity -->
+          <div class="dashboard-grid">
+            <!-- Quick Actions -->
+            <mat-card class="quick-actions-card slide-in-right">
+              <mat-card-header>
+                <mat-card-title class="card-title">
+                  <mat-icon>flash</mat-icon>
+                  Quick Actions
+                </mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="quick-actions-grid">
+                  <button mat-raised-button class="quick-action-btn" (click)="newPatient()">
+                    <mat-icon>add</mat-icon>
+                    <span>New Patient</span>
+                  </button>
+                  <button mat-raised-button class="quick-action-btn" (click)="bookAppointment()">
+                    <mat-icon>calendar_today</mat-icon>
+                    <span>Book Appointment</span>
+                  </button>
+                  <button mat-raised-button class="quick-action-btn" (click)="startVideoCall()">
+                    <mat-icon>videocam</mat-icon>
+                    <span>Video Call</span>
+                  </button>
+                  <button mat-raised-button class="quick-action-btn" (click)="viewRecords()">
+                    <mat-icon>description</mat-icon>
+                    <span>View Records</span>
+                  </button>
+                </div>
+              </mat-card-content>
+            </mat-card>
+
+            <!-- Recent Activity -->
+            <mat-card class="activity-card slide-in-right">
+              <mat-card-header>
+                <mat-card-title class="card-title">
+                  <mat-icon>history</mat-icon>
+                  Recent Activity
+                </mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="activity-list">
+                  <div class="activity-item">
+                    <mat-icon class="activity-icon">videocam</mat-icon>
+                    <div class="activity-content">
+                      <p class="activity-text">Video consultation with John Doe</p>
+                      <span class="activity-time">2 hours ago</span>
+                    </div>
+                  </div>
+                  <div class="activity-item">
+                    <mat-icon class="activity-icon">calendar_today</mat-icon>
+                    <div class="activity-content">
+                      <p class="activity-text">Appointment scheduled for Jane Smith</p>
+                      <span class="activity-time">4 hours ago</span>
+                    </div>
+                  </div>
+                  <div class="activity-item">
+                    <mat-icon class="activity-icon">folder</mat-icon>
+                    <div class="activity-content">
+                      <p class="activity-text">Updated patient records for Mike Johnson</p>
+                      <span class="activity-time">6 hours ago</span>
+                    </div>
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+
+          <!-- Upcoming Appointments -->
+          <mat-card class="appointments-card slide-in-up">
+            <mat-card-header>
+              <mat-card-title class="card-title">
+                <mat-icon>event_note</mat-icon>
+                Today's Appointments
+              </mat-card-title>
+              <button mat-icon-button class="view-all-btn">
+                <mat-icon>arrow_forward</mat-icon>
+              </button>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="appointments-list">
+                <div class="appointment-item" *ngFor="let appointment of upcomingAppointments">
+                  <div class="appointment-time">
+                    <span class="time">{{appointment.time}}</span>
+                    <span class="period">{{appointment.period}}</span>
+                  </div>
+                  <div class="appointment-details">
+                    <h4 class="patient-name">{{appointment.patientName}}</h4>
+                    <p class="appointment-type">{{appointment.type}}</p>
+                  </div>
+                  <div class="appointment-actions">
+                    <button mat-icon-button class="action-btn" [matTooltip]="'Start Video Call'">
+                      <mat-icon>videocam</mat-icon>
+                    </button>
+                    <button mat-icon-button class="action-btn" [matTooltip]="'View Details'">
+                      <mat-icon>visibility</mat-icon>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

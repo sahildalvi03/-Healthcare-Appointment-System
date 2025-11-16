@@ -1,0 +1,31 @@
+.notifications-card {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+mat-list-item {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.date {
+  font-size: 0.8em;
+  color: #666;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.info {
+  color: #2196f3;
+}
+
+.warning {
+  color: #ff9800;
+}
+
+.success {
+  color: #4caf50;
+}
